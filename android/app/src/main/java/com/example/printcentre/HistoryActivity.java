@@ -1,0 +1,6 @@
+package com.example.printcentre;
+import android.os.Bundle;import android.view.View;import java.util.*;import org.json.*;
+public class HistoryActivity extends BaseActivity {
+ protected void onCreate(Bundle b){super.onCreate(b);screen("Cancelled history");subtitle.setText("A record of print requests that were cancelled.");hide(f1,f2,f3);findViewById(R.id.mode).setVisibility(View.GONE);b1.setVisibility(View.GONE);b2.setVisibility(View.GONE);b3.setVisibility(View.GONE);}
+ protected void onResume(){super.onResume();busy(true);new ApiClient(this).postForm("list_history.php",new HashMap<>(),new ApiClient.Callback(){public void onSuccess(JSONObject j){busy(false);try{JSONArray a=j.getJSONArray("requests");ArrayList<String> rows=new ArrayList<>();for(int i=0;i<a.length();i++){JSONObject r=a.getJSONObject(i);rows.add(r.getString("document_title")+" | Cancelled | "+r.getString("requester_name")+" | "+r.getString("deleted_at"));}info.setText(rows.isEmpty()?"No cancelled requests to show.":"Cancelled requests are kept here for reference.");list.setAdapter(new StatusAdapter(HistoryActivity.this,rows));}catch(Exception e){msg(e.getMessage());}}public void onError(String e){busy(false);msg(e);}});}
+}

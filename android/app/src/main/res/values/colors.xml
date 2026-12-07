@@ -1,0 +1,19 @@
+<resources>
+    <color name="primary">#2563EB</color>
+    <color name="primary_dark">#101B2D</color>
+    <color name="teal">#14B8A6</color>
+    <color name="teal_dark">#0F766E</color>
+    <color name="teal_light">#99F6E4</color>
+    <color name="screen_background">#F3F6FB</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="outline">#D7E0EC</color>
+    <color name="text_primary">#17243A</color>
+    <color name="text_secondary">#52627A</color>
+    <color name="text_muted">#738198</color>
+    <color name="hero_muted">#CFD9EA</color>
+    <color name="white">#FFFFFF</color>
+    <color name="status_pending">#B45309</color>
+    <color name="status_progress">#1D4ED8</color>
+    <color name="status_ready">#047857</color>
+    <color name="status_cancelled">#64748B</color>
+</resources>

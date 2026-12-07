@@ -1,0 +1,6 @@
+package com.example.printcentre;
+import android.content.*;import android.os.Bundle;import java.util.*;import org.json.*;
+public class LoginActivity extends BaseActivity {
+ private Session session; protected void onCreate(Bundle b){super.onCreate(b);session=new Session(this);if(session.isLoggedIn()){go(DashboardActivity.class);return;}screen("Campus Print Centre");subtitle.setText("Sign in to manage your campus printing.");f1.setHint("Username");f2.setHint("Password");f2.setInputType(129);hide(f3);b1.setText("Sign in");b2.setVisibility(android.view.View.GONE);b3.setVisibility(android.view.View.GONE);b1.setOnClickListener(v->{String u=val(f1),p=val(f2);if(u.isEmpty()||p.isEmpty()){info.setText("Enter username and password");return;}busy(true);Map<String,String> m=new HashMap<>();m.put("username",u);m.put("password",p);new ApiClient(this).postForm("login.php",m,new ApiClient.Callback(){public void onSuccess(JSONObject j){busy(false);try{session.save(j.getInt("user_id"),j.getString("full_name"),u,p,j.getString("role"));go(DashboardActivity.class);}catch(Exception e){info.setText("Could not read login response");}}public void onError(String e){busy(false);info.setText(e);}});});}
+ private void go(Class<?> c){startActivity(new Intent(this,c));finish();}
+}
